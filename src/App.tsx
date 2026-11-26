@@ -12,6 +12,12 @@ import { DeanFooter } from './components/DeanFooter';
 import { OrderChatModal } from './components/OrderChatModal';
 import { ProjectDetailView } from './components/ProjectDetailView';
 import { FullAdminDashboard } from './components/FullAdminDashboard';
+import { BeforeAfterSlider } from './components/BeforeAfterSlider';
+import { VideoPlayerModal } from './components/VideoPlayerModal';
+import { CountryConfirmModal } from './components/CountryConfirmModal';
+import { CountryProvider, useCountry } from './context/CountryContext';
+import { MessageSquare } from 'lucide-react';
+import { buildWhatsAppUrl } from './data/pricingData';
 import { MOVING_PROJECTS, PACKAGES_DATA, PackageItem, ProjectItem } from './data/portfolioData';
 import {
   getLiveProjects,
@@ -22,10 +28,12 @@ import {
   DEFAULT_SITE_SETTINGS
 } from './lib/supabase';
 
-export function App() {
+function AppContent() {
+  const { country } = useCountry();
   const [isChatModalOpen, setIsChatModalOpen] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<PackageItem | null>(null);
   const [customSubject, setCustomSubject] = useState<string | undefined>(undefined);
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
 
   // URL-driven Admin route: checks /admin, /admin-panel, #admin
   const [isAdminRoute, setIsAdminRoute] = useState<boolean>(() => {
@@ -187,9 +195,13 @@ export function App() {
               onViewAll={() => handleSelectProject(projectsList[2] || projectsList[0])}
             />
 
+            {/* Before & After Design Proof – Interactive drag slider (Option 1) */}
+            <BeforeAfterSlider />
+
             {/* Services Showcase matching Screenshot 2 with Floating 3D Blue Laptop & Ticker */}
             <ServicesSection
               onOpenOrder={(serviceTitle) => handleOpenChat(serviceTitle || "Service Inquiry")}
+              onOpenVideoModal={() => setIsVideoModalOpen(true)}
             />
 
             {/* Process Section */}
@@ -221,8 +233,44 @@ export function App() {
           selectedPackage={selectedPackage}
           customSubject={customSubject}
         />
+
+        {/* Hypermotion Video Preview Modal (Option 1) */}
+        <VideoPlayerModal
+          isOpen={isVideoModalOpen}
+          onClose={() => setIsVideoModalOpen(false)}
+          onOrderWhatsApp={(subject) => {
+            setIsVideoModalOpen(false);
+            handleOpenChat(subject);
+          }}
+        />
+
+        {/* Mobile Sticky WhatsApp Contact Button */}
+        <a
+          href={buildWhatsAppUrl(
+            `Hello! I'm visiting your portfolio from ${country.flag} ${country.name} (${country.currency}) and would like to discuss a design project.`
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackAnalyticsEvent('whatsapp_click', `${country.code} - Mobile Sticky WhatsApp`)}
+          className="md:hidden fixed bottom-4 right-4 left-4 z-40 py-3.5 px-5 rounded-full bg-black text-white font-host-grotesk font-semibold text-sm shadow-2xl border border-white/15 flex items-center justify-center gap-2.5 active:scale-[0.98] transition-transform"
+        >
+          <MessageSquare className="w-4 h-4 text-[#00bdf1]" />
+          <span>Chat on WhatsApp</span>
+          <span className="text-xs text-white/70 font-normal">&middot; +92 340 4725633</span>
+        </a>
+
+        {/* First-Visit Country Detection & Confirmation Popup */}
+        <CountryConfirmModal />
       </div>
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <CountryProvider>
+      <AppContent />
+    </CountryProvider>
   );
 }
 

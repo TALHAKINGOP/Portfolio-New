@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { MOVING_PROJECTS, ProjectItem } from '../data/portfolioData';
+import { TiltCard } from './TiltCard';
 
 interface MovingProjectsProps {
   projects?: ProjectItem[];
@@ -25,13 +26,13 @@ export const MovingProjects: React.FC<MovingProjectsProps> = ({
           PROJECTS
         </h2>
 
-        {/* Right black pill button matching Screenshot 1 */}
+        {/* Right black pill button */}
         <button
           onClick={onViewAll}
-          className="bg-black text-white hover:bg-[#00bdf1] hover:text-black transition-all px-4 sm:px-6 py-2 sm:py-2.5 rounded-full font-host-grotesk text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-lg cursor-pointer transform hover:scale-105"
+          className="bg-black text-white hover:bg-[#00bdf1] hover:text-black transition-colors px-5 py-2.5 rounded-full font-host-grotesk text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
         >
           <span>View all projects</span>
-          <span className="w-2 h-2 rounded-full bg-[#00bdf1] inline-block animate-pulse" />
+          <ArrowUpRight className="w-3.5 h-3.5" />
         </button>
       </div>
 
@@ -39,34 +40,37 @@ export const MovingProjects: React.FC<MovingProjectsProps> = ({
       <div className="relative w-full overflow-hidden py-3 group">
         <div className="flex gap-4 sm:gap-6 md:gap-8 w-max animate-marquee hover:[animation-play-state:paused] px-4 cursor-grab active:cursor-grabbing">
           {marqueeProjects.map((proj, idx) => (
-            <motion.div
+            <TiltCard
               key={`${proj.id}-${idx}`}
-              whileHover={{ y: -6, scale: 1.02 }}
-              transition={{ duration: 0.3 }}
+              intensity={12}
+              className="w-[260px] sm:w-[350px] md:w-[440px] aspect-[16/11] flex-shrink-0"
               onClick={() => onSelectProject(proj)}
-              className="relative w-[260px] sm:w-[350px] md:w-[440px] aspect-[16/11] rounded-[20px] sm:rounded-[28px] md:rounded-[36px] overflow-hidden bg-[#f0f0f0] border border-[#e0e0e0] shadow-lg hover:shadow-2xl flex-shrink-0 cursor-pointer"
             >
-              {/* Mockup Image */}
-              <img
-                src={proj.image}
-                alt={proj.title}
-                className="w-full h-full object-cover object-center filter contrast-[1.03] transition-transform duration-700 group-hover:scale-105"
-              />
+              <div
+                className="relative w-full h-full rounded-[20px] sm:rounded-[28px] md:rounded-[36px] overflow-hidden bg-[#f0f0f0] border border-[#e0e0e0] shadow-lg hover:shadow-2xl cursor-pointer"
+              >
+                {/* Mockup Image */}
+                <img
+                  src={proj.image}
+                  alt={proj.title}
+                  className="w-full h-full object-cover object-center filter contrast-[1.03] transition-transform duration-700 group-hover:scale-105"
+                />
 
-              {/* Subtle bottom shadow vignette */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
+                {/* Subtle bottom shadow vignette */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
 
-              {/* ONLY Headline and Arrow - all other text removed as requested */}
-              <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 flex items-end justify-between text-white">
-                <h3 className="font-big-shoulders text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-wide leading-none text-white drop-shadow-lg">
-                  {proj.title}
-                </h3>
+                {/* ONLY Headline and Arrow - all other text removed as requested */}
+                <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 flex items-end justify-between text-white">
+                  <h3 className="font-big-shoulders text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-wide leading-none text-white drop-shadow-lg">
+                    {proj.title}
+                  </h3>
 
-                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white text-black flex items-center justify-center flex-shrink-0 shadow-md transform group-hover:scale-110 transition-transform">
-                  <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white text-black flex items-center justify-center flex-shrink-0 shadow-md transform group-hover:scale-110 transition-transform">
+                    <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                  </div>
                 </div>
               </div>
-            </motion.div>
+            </TiltCard>
           ))}
         </div>
       </div>

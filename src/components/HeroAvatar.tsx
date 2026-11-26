@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { TALHA_INFO } from '../data/portfolioData';
+import { useCountry } from '../context/CountryContext';
+import { formatDualPrice } from '../data/pricingData';
 
 interface HeroAvatarProps {
   onExploreClick?: () => void;
@@ -11,31 +14,37 @@ export const HeroAvatar: React.FC<HeroAvatarProps> = ({
   onExploreClick,
   onContactClick
 }) => {
-  // State toggles between 'graphics-designer' and 'talha-zain' every 3 seconds!
+  // Toggles between GRAPHICS/DESIGNER and TALHA/ZAIN every 3 seconds
   const [isTalhaZain, setIsTalhaZain] = useState(false);
+  const { country, rates } = useCountry();
+
+  const startingThumbPrice = formatDualPrice(
+    { pkrMin: 500, usdMin: 5 },
+    country,
+    rates
+  );
 
   useEffect(() => {
     const timer = setInterval(() => {
       setIsTalhaZain((prev) => !prev);
-    }, 3000); // exactly 3 seconds as requested!
+    }, 3000);
 
     return () => clearInterval(timer);
   }, []);
 
   return (
-    <div className="relative w-full max-w-6xl mx-auto flex flex-col items-center justify-center text-center select-none pt-2 sm:pt-4 pb-8 sm:pb-12 px-2 sm:px-4">
-      {/* 1. Top Greeting Pill (iPhone Liquid Glass style) */}
+    <div className="relative w-full max-w-6xl mx-auto flex flex-col items-center justify-center text-center select-none pt-4 sm:pt-8 pb-8 sm:pb-12 px-2 sm:px-4">
+      {/* Understated Studio Eyebrow */}
       <motion.div
-        initial={{ opacity: 0, y: -15 }}
+        initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="inline-flex items-center gap-2 ios-glass px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-host-grotesk text-black shadow-xs mb-4 sm:mb-6 ring-1 ring-black/5"
+        transition={{ duration: 0.45 }}
+        className="text-xs sm:text-sm font-host-grotesk text-[#666] font-medium tracking-wide mb-4 sm:mb-6"
       >
-        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-        <span className="tracking-wide font-bold">Hi, I'm Talha</span>
+        Talha Zain &mdash; Pakistan
       </motion.div>
 
-      {/* 2. The Monumental Hero Headline with Avatar in Center (Mobile Optimized) */}
+      {/* Monumental Hero Headline with Center 3D Avatar */}
       <div className="relative w-full flex items-center justify-center gap-1.5 sm:gap-4 md:gap-8 my-1 sm:my-2 overflow-hidden">
         {/* Left Word: GRAPHICS / TALHA */}
         <div className="flex-1 text-right overflow-hidden h-[11vw] sm:h-[13vw] md:h-[140px] flex items-center justify-end">
@@ -66,7 +75,7 @@ export const HeroAvatar: React.FC<HeroAvatarProps> = ({
           </AnimatePresence>
         </div>
 
-        {/* Center 3D Avatar with responsive scaling */}
+        {/* Center 3D Avatar */}
         <motion.div
           animate={{
             y: [0, -5, 0],
@@ -78,8 +87,7 @@ export const HeroAvatar: React.FC<HeroAvatarProps> = ({
           }}
           className="relative flex-shrink-0 z-20 group"
         >
-          {/* Avatar Image Container with rounded corners & shadow */}
-          <div className="w-16 h-20 sm:w-28 sm:h-32 md:w-36 md:h-44 rounded-xl sm:rounded-3xl overflow-hidden border border-[#ddd] bg-[#f5f5f5] shadow-xl relative">
+          <div className="w-16 h-20 sm:w-28 sm:h-32 md:w-36 md:h-44 rounded-xl sm:rounded-3xl overflow-hidden border border-[#e5e5e5] bg-[#f5f5f5] shadow-lg relative">
             <img
               src={TALHA_INFO.avatar}
               alt="Talha Zain Avatar"
@@ -88,13 +96,6 @@ export const HeroAvatar: React.FC<HeroAvatarProps> = ({
                 (e.target as HTMLImageElement).src = "https://framerusercontent.com/images/wXZwsEcvH3BmFvs4Xqi4XISftbY.png";
               }}
             />
-            <div className="absolute inset-0 rounded-xl sm:rounded-3xl border border-black/5 pointer-events-none" />
-          </div>
-
-          {/* Status Badge below Avatar */}
-          <div className="absolute -bottom-2 sm:-bottom-2.5 left-1/2 -translate-x-1/2 bg-black text-white px-2 sm:px-3 py-0.5 rounded-full text-[8px] sm:text-[10px] font-mono whitespace-nowrap shadow-md flex items-center gap-1 sm:gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping inline-block" />
-            <span>{isTalhaZain ? 'TALHA ZAIN' : 'PRO DESIGNER'}</span>
           </div>
         </motion.div>
 
@@ -128,38 +129,37 @@ export const HeroAvatar: React.FC<HeroAvatarProps> = ({
         </div>
       </div>
 
-      {/* 3. Subtitle / Bio matching screenshot layout */}
+      {/* Clean Bio Lead */}
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.25, duration: 0.6 }}
-        className="max-w-2xl text-center text-xs sm:text-base md:text-lg text-[#555] font-inter font-normal leading-relaxed mt-4 sm:mt-6 px-3"
+        className="max-w-xl text-center text-sm sm:text-base text-[#525252] font-inter font-normal leading-relaxed mt-5 sm:mt-7 px-3"
       >
-        From <span className="text-black font-semibold">Pakistan</span>, I design fast, user-friendly websites, visual branding, viral thumbnails, and hypermotion ads for founders and freelancers looking to attract dream clients.
+        Visual identities, high-CTR YouTube thumbnails, social systems, and hypermotion ads crafted for founders and creators.
       </motion.p>
 
-      {/* 4. Action Buttons with iPhone frosted glass styling */}
+      {/* Clean Studio Action Buttons */}
       <motion.div
-        initial={{ opacity: 0, y: 15 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.35, duration: 0.6 }}
-        className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-6 sm:mt-8 w-full sm:w-auto px-4"
+        transition={{ delay: 0.35, duration: 0.5 }}
+        className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-7 sm:mt-8 w-full sm:w-auto px-4"
       >
         <button
           onClick={onExploreClick}
-          className="w-full sm:w-auto bg-black text-white font-host-grotesk font-semibold text-xs sm:text-base px-7 py-3 rounded-full hover:bg-[#00bdf1] hover:text-black transition-all transform hover:scale-105 cursor-pointer shadow-lg"
+          className="w-full sm:w-auto bg-black text-white font-host-grotesk font-semibold text-sm px-7 py-3 rounded-full hover:bg-[#00bdf1] hover:text-black transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
         >
-          View all projects &darr;
+          <span>View Projects</span>
+          <ArrowDown className="w-4 h-4" />
         </button>
 
         <button
           onClick={onContactClick}
-          className="w-full sm:w-auto ios-glass text-black font-host-grotesk font-semibold text-xs sm:text-base px-6 py-3 rounded-full hover:border-black transition-all cursor-pointer flex items-center justify-center gap-2 shadow-xs"
+          className="w-full sm:w-auto bg-white border border-[#d4d4d4] text-black font-host-grotesk font-semibold text-sm px-7 py-3 rounded-full hover:border-black transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
         >
-          <span>Explore Packages</span>
-          <span className="font-mono text-[10px] sm:text-xs text-emerald-800 bg-emerald-100/90 px-2.5 py-0.5 rounded-full border border-emerald-300 font-bold">
-            From 11,999 PKR
-          </span>
+          <span>Pricing from {startingThumbPrice.displayPrice}</span>
+          <ArrowUpRight className="w-4 h-4 text-[#737373]" />
         </button>
       </motion.div>
     </div>

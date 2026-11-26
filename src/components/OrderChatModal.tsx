@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, MessageSquare, Copy, Check, Send, ArrowUpRight, Phone } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { TALHA_INFO, PackageItem } from '../data/portfolioData';
+import { buildWhatsAppUrl } from '../data/pricingData';
+import { useCountry } from '../context/CountryContext';
 import { saveMessage, trackAnalyticsEvent } from '../lib/supabase';
 
 interface OrderChatModalProps {
@@ -18,6 +20,7 @@ export const OrderChatModal: React.FC<OrderChatModalProps> = ({
   selectedPackage,
   customSubject
 }) => {
+  const { country } = useCountry();
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -25,17 +28,24 @@ export const OrderChatModal: React.FC<OrderChatModalProps> = ({
   const [formData, setFormData] = useState({
     name: '',
     phoneOrEmail: '',
-    service: selectedPackage ? selectedPackage.name : '11,999 PKR Starter Package',
+    service: selectedPackage ? selectedPackage.name : (customSubject || 'YouTube Thumbnail Design'),
     message: ''
   });
+
+  useEffect(() => {
+    setFormData((prev) => ({
+      ...prev,
+      service: selectedPackage ? selectedPackage.name : (customSubject || 'YouTube Thumbnail Design'),
+    }));
+  }, [selectedPackage, customSubject]);
 
   const defaultWhatsappMessage = selectedPackage
     ? selectedPackage.whatsappMessage
     : customSubject
-    ? `Hi Talha! I saw your portfolio and I am interested in: ${customSubject}`
-    : "Hi Talha! I want to discuss a graphic design project for my brand.";
+    ? `Hello! I'm reaching out from ${country.flag} ${country.name} (${country.marketLabel}) regarding: ${customSubject}. Please share the details.`
+    : `Hello! I'm reaching out from ${country.flag} ${country.name} (${country.marketLabel}) to discuss a graphic design project.`;
 
-  const whatsappUrl = `https://wa.me/923001234567?text=${encodeURIComponent(defaultWhatsappMessage)}`;
+  const whatsappUrl = buildWhatsAppUrl(defaultWhatsappMessage);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(TALHA_INFO.email);
@@ -67,8 +77,8 @@ export const OrderChatModal: React.FC<OrderChatModalProps> = ({
     confetti({ particleCount: 100, spread: 70, origin: { y: 0.5 } });
 
     // Open WhatsApp pre-filled with the client's information
-    const textMsg = `Hi Talha! I'm ${formData.name || 'a client'}.\n*Inquiry:* ${formData.service}\n*Contact:* ${formData.phoneOrEmail}\n*Message:* ${formData.message}`;
-    const directWaUrl = `https://wa.me/923001234567?text=${encodeURIComponent(textMsg)}`;
+    const textMsg = `Hello Talha! I'm ${formData.name || 'a client'}.\n• Country: ${country.flag} ${country.name} (${country.currency})\n• Inquiry: ${formData.service}\n• Contact: ${formData.phoneOrEmail}\n• Message: ${formData.message}`;
+    const directWaUrl = buildWhatsAppUrl(textMsg);
     
     setTimeout(() => {
       window.open(directWaUrl, '_blank');
@@ -206,10 +216,12 @@ export const OrderChatModal: React.FC<OrderChatModalProps> = ({
                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                     className="w-full bg-[#f9f9f9] border border-[#ddd] rounded-lg px-3 py-2 text-xs text-black focus:outline-none focus:border-black"
                   >
-                    <option value="Starter Package (11,999 PKR)">Starter Package — Logo, Guidelines & 14 Posts (11,999 PKR)</option>
-                    <option value="Growth Package (24,999 PKR)">Growth Package — Brand, 28 Posts, 6 Thumbnails & Motion (24,999 PKR)</option>
-                    <option value="Ultimate Package (44,999 PKR)">Ultimate Package — Hypermotion with Voiceover & UGC Ads (44,999 PKR)</option>
-                    <option value="Custom Project">Custom Graphic Design Sprint</option>
+                    <option value="YouTube Thumbnail Design">YouTube Thumbnail Design (From PKR 500)</option>
+                    <option value="Branding Package">Branding Packages (From PKR 6,000)</option>
+                    <option value="Social Media Design">Social Media Design &amp; Bundles (From PKR 700)</option>
+                    <option value="Advertisement & Hypermotion">Advertisement &amp; Hypermotion (20s–60s)</option>
+                    <option value="UGC Product Review Ad">UGC Product Review Ad (PKR 2,000)</option>
+                    <option value="Custom Graphic Design">Custom Graphic Design Project</option>
                   </select>
                 </div>
 

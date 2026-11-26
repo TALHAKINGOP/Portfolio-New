@@ -34,7 +34,8 @@ import {
   RotateCcw,
   ListPlus,
   CheckCircle2,
-  X
+  X,
+  Upload
 } from 'lucide-react';
 import { ProjectItem, PackageItem, MOVING_PROJECTS, PACKAGES_DATA } from '../data/portfolioData';
 import {
@@ -51,7 +52,8 @@ import {
   getLiveSiteSettings,
   saveSiteSettings,
   SiteSettings,
-  DEFAULT_SITE_SETTINGS
+  DEFAULT_SITE_SETTINGS,
+  uploadFileToStorage
 } from '../lib/supabase';
 
 interface FullAdminDashboardProps {
@@ -116,9 +118,90 @@ export const FullAdminDashboard: React.FC<FullAdminDashboardProps> = ({
   // Package Feature Input State (per package)
   const [newFeatureInputs, setNewFeatureInputs] = useState<{ [pkgId: string]: string }>({});
 
+  // ==========================================
+  // IMAGE UPLOAD STATE (Option 3: Direct File Upload)
+  // ==========================================
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadingTarget, setUploadingTarget] = useState<'edit-main' | 'edit-gallery' | 'new-main' | 'new-gallery' | null>(null);
+
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3000);
+  };
+
+  // ==========================================
+  // FILE UPLOAD HANDLERS (Option 3)
+  // ==========================================
+
+  /**
+   * Upload a file to Supabase Storage and return the public URL.
+   * Shows toast on success/failure.
+   */
+  const handleFileUpload = async (
+    file: File,
+    target: 'edit-main' | 'edit-gallery' | 'new-main' | 'new-gallery'
+  ): Promise<string | null> => {
+    if (!isSupabaseConfigured) {
+      showToast('⚠️ Supabase not connected — cannot upload file. Connect Supabase first.');
+      return null;
+    }
+    setIsUploading(true);
+    setUploadingTarget(target);
+    showToast('⏳ Uploading image to Supabase Storage...');
+
+    const url = await uploadFileToStorage(file);
+    setIsUploading(false);
+    setUploadingTarget(null);
+
+    if (url) {
+      showToast('✓ Image uploaded successfully to Supabase Storage!');
+      return url;
+    } else {
+      showToast('❌ Upload failed. Make sure "portfolio-images" bucket exists in Supabase Storage (set to Public).');
+      return null;
+    }
+  };
+
+  /** Handle main image upload for EDIT modal */
+  const handleEditMainImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !editingProject) return;
+    const url = await handleFileUpload(file, 'edit-main');
+    if (url) setEditingProject({ ...editingProject, image: url });
+    e.target.value = '';
+  };
+
+  /** Handle gallery image upload for EDIT modal */
+  const handleEditGalleryUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !editingProject) return;
+    const url = await handleFileUpload(file, 'edit-gallery');
+    if (url) {
+      const current = editingProject.gallery || [editingProject.image];
+      setEditingProject({ ...editingProject, gallery: [...current, url] });
+    }
+    e.target.value = '';
+  };
+
+  /** Handle main image upload for ADD NEW project form */
+  const handleNewProjMainImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const url = await handleFileUpload(file, 'new-main');
+    if (url) setNewProject({ ...newProject, image: url });
+    e.target.value = '';
+  };
+
+  /** Handle gallery image upload for ADD NEW project form */
+  const handleNewProjGalleryUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const url = await handleFileUpload(file, 'new-gallery');
+    if (url) {
+      const current = newProject.gallery || [];
+      setNewProject({ ...newProject, gallery: [...current, url] });
+    }
+    e.target.value = '';
   };
 
   // Load all live data
@@ -787,7 +870,7 @@ alter table site_settings disable row level security;
 
                         <div className="flex items-center gap-2">
                           <a
-                            href={`https://wa.me/923001234567?text=${encodeURIComponent(
+                            href={`https://wa.me/923404725633?text=${encodeURIComponent(
                               `Hi ${msg.name}! Talha Zain here regarding your design inquiry for "${msg.subject}".`
                             )}`}
                             target="_blank"
@@ -865,13 +948,34 @@ alter table site_settings disable row level security;
 
                   <div>
                     <label className="text-[10px] font-mono uppercase text-[#888] block mb-1">Main Card Image URL</label>
-                    <input
-                      type="text"
-                      placeholder="https://..."
-                      value={newProject.image}
-                      onChange={(e) => setNewProject({ ...newProject, image: e.target.value })}
-                      className="w-full bg-[#0d0e12] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#00bdf1]"
-                    />
+                    <div className="flex gap-2 items-center">
+                      <input
+                        type="text"
+                        placeholder="https://... or upload from device →"
+                        value={newProject.image}
+                        onChange={(e) => setNewProject({ ...newProject, image: e.target.value })}
+                        className="flex-1 bg-[#0d0e12] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#00bdf1]"
+                      />
+                      {/* Upload main image for new project */}
+                      <label
+                        className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-bold cursor-pointer transition-colors flex-shrink-0 ${
+                          isUploading && uploadingTarget === 'new-main'
+                            ? 'bg-[#00bdf1]/40 text-black cursor-wait'
+                            : 'bg-[#00bdf1] text-black hover:bg-white'
+                        }`}
+                        title="Upload image from device"
+                      >
+                        <Upload className="w-3.5 h-3.5" />
+                        {isUploading && uploadingTarget === 'new-main' ? '…' : 'Upload'}
+                        <input
+                          type="file"
+                          accept="image/*,video/*"
+                          className="hidden"
+                          onChange={handleNewProjMainImageUpload}
+                          disabled={isUploading}
+                        />
+                      </label>
+                    </div>
                   </div>
                 </div>
 
@@ -901,6 +1005,25 @@ alter table site_settings disable row level security;
                     >
                       + Add Picture
                     </button>
+                    {/* Gallery Upload from Device (new project) */}
+                    <label
+                      className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-bold cursor-pointer transition-colors flex-shrink-0 ${
+                        isUploading && uploadingTarget === 'new-gallery'
+                          ? 'bg-emerald-400/40 text-black cursor-wait'
+                          : 'bg-emerald-500 text-white hover:bg-emerald-400 hover:text-black'
+                      }`}
+                      title="Upload picture from device"
+                    >
+                      <Upload className="w-3.5 h-3.5" />
+                      {isUploading && uploadingTarget === 'new-gallery' ? '…' : '📁'}
+                      <input
+                        type="file"
+                        accept="image/*,video/*"
+                        className="hidden"
+                        onChange={handleNewProjGalleryUpload}
+                        disabled={isUploading}
+                      />
+                    </label>
                   </div>
 
                   {/* Gallery Pictures Preview */}
@@ -1357,6 +1480,25 @@ create table if not exists site_settings (id text primary key, data jsonb, ...);
                       onChange={(e) => setEditingProject({ ...editingProject, image: e.target.value })}
                       className="flex-1 bg-[#0d0e12] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#00bdf1]"
                     />
+                    {/* Direct Upload Button */}
+                    <label
+                      className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-bold cursor-pointer transition-colors flex-shrink-0 ${
+                        isUploading && uploadingTarget === 'edit-main'
+                          ? 'bg-[#00bdf1]/40 text-black cursor-wait'
+                          : 'bg-[#00bdf1] text-black hover:bg-white'
+                      }`}
+                      title="Upload image from device"
+                    >
+                      <Upload className="w-3.5 h-3.5" />
+                      {isUploading && uploadingTarget === 'edit-main' ? 'Uploading…' : 'Upload'}
+                      <input
+                        type="file"
+                        accept="image/*,video/*"
+                        className="hidden"
+                        onChange={handleEditMainImageUpload}
+                        disabled={isUploading}
+                      />
+                    </label>
                     <img src={editingProject.image} alt="Preview" className="w-14 h-10 object-cover rounded-lg border border-white/10 bg-black flex-shrink-0" />
                   </div>
                 </div>
@@ -1387,6 +1529,25 @@ create table if not exists site_settings (id text primary key, data jsonb, ...);
                     >
                       + Add Picture
                     </button>
+                    {/* Direct file upload for gallery */}
+                    <label
+                      className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-bold cursor-pointer transition-colors flex-shrink-0 ${
+                        isUploading && uploadingTarget === 'edit-gallery'
+                          ? 'bg-emerald-400/40 text-black cursor-wait'
+                          : 'bg-emerald-500 text-white hover:bg-emerald-400 hover:text-black'
+                      }`}
+                      title="Upload picture from device"
+                    >
+                      <Upload className="w-3.5 h-3.5" />
+                      {isUploading && uploadingTarget === 'edit-gallery' ? '…' : '📁 Upload'}
+                      <input
+                        type="file"
+                        accept="image/*,video/*"
+                        className="hidden"
+                        onChange={handleEditGalleryUpload}
+                        disabled={isUploading}
+                      />
+                    </label>
                   </div>
 
                   {/* Thumbnail gallery preview with delete button */}

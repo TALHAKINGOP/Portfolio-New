@@ -53,23 +53,22 @@ export const TALHA_INFO = {
   role: "Graphic Designer",
   location: "Pakistan",
   tagline: "Visual Systems, High-CTR Thumbnails & Hypermotion Ads",
-  bio: "From Pakistan, I design fast, user-friendly websites, visual branding, viral thumbnails, and hypermotion ads for founders and freelancers looking to attract dream clients.",
+  bio: "From Pakistan, I design visual identities, high-CTR thumbnails, social campaigns, and hypermotion video ads for founders and creators.",
   avatar: "/images/avatar.png",
-  laptop3D: "https://framerusercontent.com/images/RIgJp7Rb8S1ABLGpDn2NiyWLAA.png",
   stats: [
     { label: "Projects Completed", value: "180+" },
     { label: "Years of Experience", value: "4+" },
     { label: "Client Retention Rate", value: "99%" },
     { label: "Star Client Reviews", value: "5.0 ★" }
   ],
-  whatsappNumber: "+923001234567",
+  whatsappNumber: "+92 340 4725633",
   email: "talhazain.design@gmail.com",
   socials: {
     instagram: "https://instagram.com",
     behance: "https://behance.net",
     youtube: "https://youtube.com",
     linkedin: "https://linkedin.com",
-    whatsapp: "https://wa.me/923001234567?text=Hi%20Talha,%20I%20am%20interested%20in%20your%20graphic%20designing%20services!"
+    whatsapp: "https://wa.me/923404725633?text=Hello!%20I%20am%20interested%20in%20your%20graphic%20design%20services."
   }
 };
 
@@ -263,109 +262,104 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: "03",
     title: "Feedback & Refinement",
-    tag: "Fine-Tune to Perfection",
-    description: "You review the drafts and we refine every detail—tweaking typography, colors, animations, and pacing until it matches your exact vision."
+    tag: "Refinement",
+    description: "You review the drafts and we refine every detail from typography and color balance to motion pacing until it fits your brand."
   },
   {
     number: "04",
     title: "Final Handover & Launch",
-    tag: "Source Files & Assets",
+    tag: "Handover",
     description: "All production-ready master assets (AI, PSD, SVG, 4K MP4) are organized and delivered with full commercial usage rights ready to deploy."
   }
 ];
 
-// Packages with PKR pricing requested by user
+// Legacy export synced with new pricing structure for Admin / DB compatibility
 export const PACKAGES_DATA: PackageItem[] = [
   {
     id: "starter",
-    name: "Starter / A-Z Brand & Social",
-    badge: "STARTUP FAVORITE",
+    name: "Starter Branding",
+    badge: "Branding",
     popular: false,
-    pricePkr: "11,999 PKR",
-    usdEquivalent: "$43 USD",
-    description: "The complete foundation package requested by founders. Includes A-Z Logo, brand guidelines, branding kit, and monthly 14 social media posts.",
+    pricePkr: "PKR 6,000",
+    usdEquivalent: "$22 USD",
+    description: "Primary logo, 2 initial concepts, brand color palette, typography selection, and basic presentation.",
     features: [
-      "A-Z Custom Logo Design (3 Unique Concepts)",
-      "Official Brand Guidelines & Color/Font Hierarchy",
-      "Complete Branding Identity Kit (Mockups & Formats)",
-      "Monthly 14 High-Impact Social Media Posts",
-      "Source Files Included (AI, PSD, SVG, PNG, PDF)",
-      "3 Rounds of Revisions Included",
-      "Commercial Usage License",
-      "Turnaround: 3-5 Business Days"
+      "Primary logo",
+      "2 initial logo concepts",
+      "Brand color palette",
+      "Typography selection",
+      "PNG, JPG and PDF files",
+      "Basic brand presentation"
     ],
-    deliveryTime: "3-5 Days Initial Concepts",
-    revisions: "3 Rounds Included",
-    whatsappMessage: "Hi Talha! I want to order the Starter Package (11,999 PKR) with Logo, Guidelines, and 14 Social Media Posts."
+    deliveryTime: "3-5 Days",
+    revisions: "Included",
+    whatsappMessage: "Hello! I'm interested in your Starter Branding package (PKR 6,000). Please share the details."
   },
   {
     id: "growth",
-    name: "Growth / Commercial & Motion",
-    badge: "MOST POPULAR • BEST VALUE",
+    name: "Professional Branding",
+    badge: "Recommended",
     popular: true,
-    pricePkr: "24,999 PKR",
-    usdEquivalent: "$90 USD",
-    description: "Designed for scaling businesses, e-commerce stores, and active creators who need a month of social content, thumbnails, and kinetic motion.",
+    pricePkr: "PKR 10,000",
+    usdEquivalent: "$36 USD",
+    description: "Professional logo with variations, business card, social assets, and mini brand guidelines PDF.",
     features: [
-      "Everything in Starter Package Included",
-      "Extended Brand Identity & Packaging Guidelines",
-      "Monthly 28 Social Media Posts (Complete Month Content)",
-      "6 High-CTR YouTube / Social Thumbnails",
-      "4 Performance Advertisement Creatives (Meta / Google)",
-      "1 Hypermotion Kinetic Motion Ad (15-30s)",
-      "Complete Vector Master Files & Commercial Rights",
-      "Priority WhatsApp Communication & Support",
-      "Turnaround: 5-7 Business Days"
+      "Professional logo design",
+      "Primary and secondary logo variations",
+      "Color palette",
+      "Typography system",
+      "Business card",
+      "Social media profile picture & cover",
+      "Mini brand guidelines PDF",
+      "Multiple logo export formats"
     ],
-    deliveryTime: "5-7 Days Delivery",
-    revisions: "Unlimited Revisions",
-    whatsappMessage: "Hi Talha! I want to order the Growth Package (24,999 PKR) with Brand System, 28 Posts, 6 Thumbnails, and Hypermotion Ad."
+    deliveryTime: "5-7 Days",
+    revisions: "Included",
+    whatsappMessage: "Hello! I'm interested in your Professional Branding package (PKR 10,000). Please share the details."
   },
   {
     id: "ultimate",
-    name: "Ultimate / Hypermotion with Voiceover",
-    badge: "FULL-SERVICE AGENCY SUITE",
+    name: "Complete Brand Identity",
+    badge: "Full Identity",
     popular: false,
-    pricePkr: "44,999 PKR",
-    usdEquivalent: "$160 USD",
-    description: "The complete visual dominance package. Includes UGC ads, YouTube thumbnail suites, and high-octane hypermotion ads with professional voiceover.",
+    pricePkr: "PKR 15,000–20,000",
+    usdEquivalent: "$54–$72 USD",
+    description: "Complete logo suite, full guidelines, stationery, social templates, packaging concept, and mockups.",
     features: [
-      "Everything in Growth Package Included",
-      "Enterprise Brand Strategy & Complete Style System",
-      "Monthly 40+ Social Posts, Carousels & Story Assets",
-      "12 High-CTR YouTube / Social Thumbnails",
-      "4 High-Converting UGC Video Ads",
-      "4 Hypermotion Ads with Professional Voiceover & Sound FX",
-      "Scriptwriting & Storyboard Direction Included",
-      "Full Project Files (After Effects, Premiere, Illustrator)",
-      "24/48hr Rush Turnaround & Dedicated Creative Director Call"
+      "Complete logo suite & variations",
+      "Brand color & typography system",
+      "Full brand guidelines",
+      "Business card and letterhead",
+      "Social media templates",
+      "Stationery & packaging design concept",
+      "Brand mockups & final asset package"
     ],
-    deliveryTime: "Priority 24/48hr Sprint",
-    revisions: "Unlimited VIP Revisions",
-    whatsappMessage: "Hi Talha! I want to order the Ultimate Package (44,999 PKR) with Hypermotion with Voiceover, UGC Ads, and Full Agency Suite."
+    deliveryTime: "7-10 Days",
+    revisions: "Included",
+    whatsappMessage: "Hello! I'm interested in your Complete Brand Identity package (PKR 15,000-20,000). Please share the details."
   }
 ];
 
 export const CLIENT_REVIEWS = [
   {
     name: "Hamza Malik",
-    role: "Founder, Trendly E-Commerce",
+    role: "Founder, Trendly",
     country: "Pakistan",
-    comment: "Talha designed our complete A-Z branding and monthly social posts. The 11,999 PKR package is unmatched in value—the quality looks like an international $2,000 design agency. Orders doubled within 3 weeks!",
-    project: "Starter Brand & Social Package"
+    comment: "Talha put together our full identity and monthly social creatives. Clean typography, fast turnarounds, and our store visuals finally feel cohesive.",
+    project: "Branding & Social Media Design"
   },
   {
     name: "David Chen",
-    role: "YouTube Creator (420K Subs)",
+    role: "YouTube Creator, 420K Subs",
     country: "United States",
-    comment: "His thumbnails boosted my video CTR from 5% to almost 12%. The hypermotion ads with voiceover he edited for my course launch were pure fire. Fast delivery and zero friction.",
-    project: "Thumbnails & Hypermotion with Voiceover"
+    comment: "After switching our packaging to Talha's thumbnails, channel CTR climbed from 5% to nearly 12%. The motion edits for our course launch hit the mark on the first draft.",
+    project: "Thumbnails & Motion Ads"
   },
   {
     name: "Sarah Jenkins",
-    role: "Marketing Director, Lumina Labs",
+    role: "Marketing Lead, Lumina Labs",
     country: "United Kingdom",
-    comment: "Talha's attention to detail, typography, and speed is extraordinary. Our UGC and Hypermotion ads had the lowest CPA of any creatives we ran this quarter.",
-    project: "Growth Commercial & Motion Package"
+    comment: "Reliable, sharp eye for hierarchy, and easy to work with across time zones. His ad creatives gave us our lowest acquisition cost of the quarter.",
+    project: "Commercial Creative Sprint"
   }
 ];

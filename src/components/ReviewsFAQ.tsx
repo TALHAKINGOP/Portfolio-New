@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Star, ChevronDown, ChevronUp } from 'lucide-react';
+import { Plus, Minus } from 'lucide-react';
 import { CLIENT_REVIEWS } from '../data/portfolioData';
 
 export const ReviewsFAQ: React.FC = () => {
@@ -8,77 +8,71 @@ export const ReviewsFAQ: React.FC = () => {
 
   const faqs = [
     {
-      question: "What is included in the 11,999 PKR Starter Package?",
-      answer: "You get A-Z Custom Logo Design (3 concepts), complete Brand Guidelines (color palette, typography rules, logo usage), Full Branding Kit, and 14 high-converting monthly social media posts (feed & story designs). All source files (AI, PSD, SVG, PNG, PDF) are included with 3 revision rounds."
+      question: "How does Pakistan vs International pricing work?",
+      answer: "We operate two dedicated pricing markets: local affordable PKR rates for clients in Pakistan, and USD-based international pricing for global clients (with live approximate GBP and AED conversions; final international invoicing is in USD)."
     },
     {
       question: "What is Hypermotion with Voiceover?",
-      answer: "Hypermotion with Voiceover is a premium motion graphics ad format combining fast-paced kinetic typography, 3D camera sweeps, and high-energy transitions perfectly synchronized with studio-recorded professional voiceover and custom sound effects."
+      answer: "Hypermotion with Voiceover is a short-form motion graphics format combining kinetic typography, 3D camera movement, and tight transitions synced to a studio voiceover and custom sound effects."
     },
     {
-      question: "How do I place an order and start?",
-      answer: "Click the 'Order on WhatsApp' or 'i Want to Chat' button on any package. It will immediately open WhatsApp with your chosen package pre-filled. We discuss your brand details, and I begin your sprint right away!"
+      question: "How do I start a project?",
+      answer: "Click Start a Project or select any package to open WhatsApp with your chosen details pre-filled. After a brief alignment on goals and references, production starts immediately."
     },
     {
-      question: "What payment methods do you accept in Pakistan and globally?",
-      answer: "For Pakistani clients, I accept Bank Transfer (Raast / All major banks), EasyPaisa, and JazzCash. For international clients, I accept Wise, Payoneer, Wire, and Crypto (USDT)."
+      question: "Which payment methods do you accept?",
+      answer: "In Pakistan: Raast, Bank Transfer, EasyPaisa, and JazzCash. Internationally: Wise, Payoneer, Stripe, and USDT."
     },
     {
-      question: "How fast is the turnaround time?",
-      answer: "Initial logo concepts and design drafts are delivered within 3-5 business days. Revisions are completed within 24 hours. Rush 24-48h delivery is available on request."
+      question: "What is the typical turnaround time?",
+      answer: "Initial concepts are delivered within 3 to 5 business days, with revisions completed within 24 hours. Express 24 to 48 hour delivery is available for urgent campaigns."
     }
   ];
 
   return (
     <section id="reviews" className="w-full py-16 sm:py-24 bg-white text-black overflow-hidden select-none border-b border-[#e5e5e5]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-8 space-y-20">
-        {/* 1. Client Reviews */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 space-y-24">
+        {/* 1. Editorial Client Testimonials */}
         <div>
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#888] block mb-2 font-bold">
-              [ SOCIAL PROOF &bull; CLIENT FEEDBACK ]
-            </span>
-            <h2 className="font-big-shoulders text-5xl sm:text-7xl font-black uppercase text-black tracking-tight leading-none">
-              CLIENT REVIEWS
-            </h2>
-            <div className="flex items-center justify-center gap-1 mt-3 text-amber-500">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-current" />
-              ))}
-              <span className="font-mono text-xs text-[#666] ml-2 font-semibold">5.0 Star Average from 80+ Clients</span>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-6 border-b border-[#e5e5e5]">
+            <div>
+              <span className="font-host-grotesk text-xs uppercase tracking-widest text-[#737373] font-medium block mb-2">
+                Testimonials
+              </span>
+              <h2 className="font-big-shoulders text-5xl sm:text-7xl font-black uppercase text-black tracking-tight leading-none">
+                CLIENT NOTES
+              </h2>
             </div>
+            <span className="text-xs sm:text-sm font-inter text-[#666] mt-3 sm:mt-0">
+              Feedback from founders and creators across Pakistan, UK, and US.
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 border border-[#e5e5e5] rounded-3xl overflow-hidden divide-y md:divide-y-0 md:divide-x divide-[#e5e5e5] bg-white">
             {CLIENT_REVIEWS.map((review, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.1, duration: 0.5 }}
-                className="p-6 rounded-2xl bg-[#fafafa] border border-[#e5e5e5] flex flex-col justify-between hover:border-black transition-colors"
+                transition={{ delay: idx * 0.08, duration: 0.45 }}
+                className="p-7 sm:p-8 flex flex-col justify-between bg-white"
               >
                 <div>
-                  <div className="flex items-center gap-1 text-amber-500 mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                    ))}
-                  </div>
-                  <p className="font-inter text-xs sm:text-sm text-[#444] leading-relaxed italic mb-6">
-                    "{review.comment}"
+                  <span className="font-host-grotesk text-xs font-medium text-[#999] tabular-nums block mb-6">
+                    0{idx + 1}
+                  </span>
+                  <p className="font-inter text-sm text-[#262626] leading-relaxed mb-8">
+                    &ldquo;{review.comment}&rdquo;
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#eee]">
-                  <h4 className="font-host-grotesk font-bold text-sm text-black">
+                <div className="pt-5 border-t border-[#f0f0f0]">
+                  <h4 className="font-host-grotesk font-semibold text-sm text-black">
                     {review.name}
                   </h4>
-                  <span className="text-[11px] font-mono text-[#777] block">
-                    {review.role} &bull; {review.country}
-                  </span>
-                  <span className="text-[10px] font-mono text-emerald-600 font-semibold mt-1 block">
-                    Project: {review.project}
+                  <span className="text-xs font-inter text-[#737373] block mt-0.5">
+                    {review.role} &middot; {review.country}
                   </span>
                 </div>
               </motion.div>
@@ -86,18 +80,21 @@ export const ReviewsFAQ: React.FC = () => {
           </div>
         </div>
 
-        {/* 2. Frequently Asked Questions */}
-        <div className="max-w-3xl mx-auto pt-10">
-          <div className="text-center mb-12">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#888] block mb-2 font-bold">
-              [ TRANSPARENCY &bull; FAQ ]
+        {/* 2. Split Editorial FAQ */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 pt-4">
+          <div className="lg:col-span-4">
+            <span className="font-host-grotesk text-xs uppercase tracking-widest text-[#737373] font-medium block mb-2">
+              Questions
             </span>
             <h2 className="font-big-shoulders text-4xl sm:text-6xl font-black uppercase text-black tracking-tight leading-none">
-              FREQUENTLY ASKED
+              FAQ
             </h2>
+            <p className="font-inter text-xs sm:text-sm text-[#666] mt-3 leading-relaxed">
+              Common questions around deliverables, file formats, payment options, and timelines.
+            </p>
           </div>
 
-          <div className="divide-y divide-[#e5e5e5] border-y border-[#e5e5e5]">
+          <div className="lg:col-span-8 divide-y divide-[#e5e5e5] border-y border-[#e5e5e5]">
             {faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
@@ -106,12 +103,12 @@ export const ReviewsFAQ: React.FC = () => {
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className="w-full flex items-center justify-between text-left gap-4 cursor-pointer group"
                   >
-                    <span className="font-host-grotesk font-bold text-base sm:text-lg text-black group-hover:text-[#00bdf1] transition-colors">
+                    <span className="font-host-grotesk font-semibold text-sm sm:text-base text-black group-hover:text-[#00bdf1] transition-colors">
                       {faq.question}
                     </span>
-                    <div className="w-7 h-7 rounded-full bg-[#f0f0f0] border border-[#ddd] flex items-center justify-center text-black flex-shrink-0">
-                      {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                    </div>
+                    <span className="text-[#737373] group-hover:text-black transition-colors flex-shrink-0">
+                      {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                    </span>
                   </button>
 
                   {isOpen && (

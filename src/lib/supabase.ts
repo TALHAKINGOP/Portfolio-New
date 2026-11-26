@@ -407,6 +407,45 @@ export async function getLiveSiteSettings(): Promise<SiteSettings> {
   return DEFAULT_SITE_SETTINGS;
 }
 
+/**
+ * Upload a file (image/video) directly to Supabase Storage → portfolio-images bucket
+ * Returns the public URL of the uploaded file, or null on error.
+ * PREREQUISITE: Create a 'portfolio-images' bucket in Supabase Dashboard → Storage → New bucket (set to Public)
+ */
+export async function uploadFileToStorage(file: File): Promise<string | null> {
+  if (!supabase) {
+    console.warn('Supabase not configured — cannot upload file.');
+    return null;
+  }
+
+  try {
+    const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
+    const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from('portfolio-images')
+      .upload(fileName, file, {
+        cacheControl: '3600',
+        upsert: false,
+        contentType: file.type
+      });
+
+    if (uploadError) {
+      console.error('Upload error:', uploadError.message);
+      return null;
+    }
+
+    const { data: urlData } = supabase.storage
+      .from('portfolio-images')
+      .getPublicUrl(fileName);
+
+    return urlData?.publicUrl ?? null;
+  } catch (err) {
+    console.error('Error uploading file to Supabase Storage:', err);
+    return null;
+  }
+}
+
 export async function saveSiteSettings(settings: SiteSettings): Promise<boolean> {
   localStorage.setItem('talha_site_settings', JSON.stringify(settings));
 

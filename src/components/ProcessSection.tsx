@@ -6,59 +6,50 @@ export const ProcessSection: React.FC = () => {
   return (
     <section id="process" className="w-full py-16 sm:py-24 bg-white text-black overflow-hidden select-none border-b border-[#e5e5e5]">
       <div className="max-w-6xl mx-auto px-4 sm:px-8">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-16 pb-6 border-b border-[#eee]">
+        {/* Clean Editorial Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 sm:mb-16 pb-6 border-b border-[#e5e5e5]">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#666] block mb-2">
-              [ WORKFLOW &bull; 04-STEP SYSTEM ]
+            <span className="font-host-grotesk text-xs uppercase tracking-widest text-[#737373] font-medium block mb-2">
+              Workflow
             </span>
             <h2 className="font-big-shoulders text-5xl sm:text-7xl font-black uppercase text-black tracking-tight leading-none">
               MY PROCESS
             </h2>
           </div>
 
-          <p className="font-inter text-xs sm:text-sm text-[#777] max-w-sm mt-4 sm:mt-0 leading-relaxed">
-            A structured, zero-friction sprint from raw brief to final source files. Clear communication, fast turnarounds, and no guesswork.
+          <p className="font-inter text-xs sm:text-sm text-[#666] max-w-sm mt-4 sm:mt-0 leading-relaxed">
+            A four-stage design sprint from initial brief to production master files. Clear communication and predictable turnarounds.
           </p>
         </div>
 
-        {/* 4 Process Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Minimal 4-Column Architectural Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-[#e5e5e5] rounded-3xl overflow-hidden divide-y md:divide-y-0 md:divide-x divide-[#e5e5e5] bg-white">
           {PROCESS_STEPS.map((step, idx) => (
             <motion.div
               key={step.number}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.1, duration: 0.5 }}
-              whileHover={{ y: -6 }}
-              className="p-6 rounded-2xl bg-[#fafafa] border border-[#e5e5e5] hover:border-black transition-all flex flex-col justify-between"
+              transition={{ delay: idx * 0.08, duration: 0.45 }}
+              className="p-7 sm:p-8 flex flex-col justify-between bg-white hover:bg-[#fafafa] transition-colors"
             >
               <div>
-                {/* Step Number */}
-                <div className="flex items-center justify-between mb-6">
-                  <span className="font-big-shoulders text-3xl font-black text-black">
+                <div className="flex items-center justify-between mb-8">
+                  <span className="font-big-shoulders text-4xl font-black text-black leading-none">
                     {step.number}
                   </span>
-                  <span className="text-[10px] font-mono font-semibold uppercase bg-black text-white px-2.5 py-0.5 rounded-full">
+                  <span className="text-xs font-host-grotesk text-[#888] font-medium">
                     {step.tag}
                   </span>
                 </div>
 
-                {/* Title */}
-                <h3 className="font-big-shoulders text-2xl sm:text-3xl font-black uppercase text-black mb-3">
+                <h3 className="font-host-grotesk text-lg sm:text-xl font-bold text-black mb-3 tracking-tight">
                   {step.title}
                 </h3>
 
-                {/* Description */}
                 <p className="font-inter text-xs sm:text-sm text-[#666] leading-relaxed">
                   {step.description}
                 </p>
-              </div>
-
-              <div className="pt-6 mt-6 border-t border-[#eee] flex items-center justify-between text-[11px] font-mono text-[#999]">
-                <span>Phase 0{idx + 1}</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00bdf1]" />
               </div>
             </motion.div>
           ))}
